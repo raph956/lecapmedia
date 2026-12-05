@@ -1,17 +1,20 @@
 ---
 layout: default
-title: contact
+title: Contact
+categories: contact
 ---
-<h2>contact</h2>
+<h2>Contact</h2>
 
-{% for article in site.categories.contact%}
-<article>
-    <a href="{{ article.url | relative_url }}">
-        {% if article.image %}
-        <img alt="" class="petite">
-        {% endif %}
-        <h3>{{ article.title }}</h3>
+<p>Retrouvez-nous également sur nos réseaux :</p>
+<p>
+    <a href="https://www.instagram.com/lecap_media/" target="_blank">
+        <img src="{{ '/image/insta.webp' | relative_url }}" alt="Instagram" class="icone">
     </a>
-    <p>{{ article.chapo }}</p>
-</article>
-{% endfor %}
+    <a href="https://www.tiktok.com/@lecap_media" target="_blank">
+        <img src="{{ '/image/tik.webp' | relative_url }}" alt="TikTok" class="icone">
+    </a>
+</p>
+
+<p>Une info, une proposition de sujet ou une collaboration ? Écrivez-nous :</p>
+
+<p><a href="mailto:adresse-de-ton-pote@mail.com">adresse-de-ton-pote@mail.com</a></p>

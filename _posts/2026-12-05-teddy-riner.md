@@ -3,6 +3,8 @@ layout: article
 title: "TEDDY RINER, le candidat surprise dans la course à l'Élysée"
 chapo: "Le quintuple champion olympique annonce officiellement sa candidature à l'élection présidentielle de 2027, et ça fait débat."
 image: /image/teddy1.jepg
+categories: politique
+
 ---
 
 <h3>Pourquoi se lance-t-il ?</h3>

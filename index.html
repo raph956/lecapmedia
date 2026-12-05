@@ -2,14 +2,7 @@
 layout: default
 title: Accueil
 ---
-{% for article in site.posts %}
-<article>
-    <a href="{{ article.url | relative_url }}">
-        {% if article.image %}
-        <img src="{{ article.image | relative_url }}" alt="" class="petite">
-        {% endif %}
-        <h2>{{ article.title }}</h2>
-    </a>
-    <p>{{ article.chapo }}</p>
-</article>
-{% endfor %}
+<nav class="rubriques">
+    <a href="{{ '/politique.html' | relative_url }}">Politique</a>
+    <a href="{{ '/sport.html' | relative_url }}">Sport</a>
+</nav>

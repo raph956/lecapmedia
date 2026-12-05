@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article>
+    <h2>{{ page.title }}</h2>
+    <p class="date">{{ page.date | date: "%d/%m/%Y" }}</p>
+    <p class="chapo">{{ page.chapo }}</p>
+    {% if page.image %}
+    <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+    {% endif %}
+    {{ content }}
+</article>

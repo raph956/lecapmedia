@@ -6,3 +6,19 @@ title: Accueil
     <a href="{{ '/politique.html' | relative_url }}">Politique</a>
     <a href="{{ '/sport.html' | relative_url }}">Sport</a>
 </nav>
+
+{% assign alaune = site.posts | where: "une", true | first %}
+{% if alaune %}
+<section class="a-la-une">
+    <h2>À la une</h2>
+    <article>
+        <a href="{{ alaune.url | relative_url }}">
+            {% if alaune.image %}
+            <img src="{{ alaune.image | relative_url }}" alt="">
+            {% endif %}
+            <h3>{{ alaune.title }}</h3>
+        </a>
+        <p>{{ alaune.chapo }}</p>
+    </article>
+</section>
+{% endif %}

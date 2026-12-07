@@ -1,0 +1,17 @@
+---
+layout: default
+title: Société
+---
+<h2>Société</h2>
+
+{% for article in site.categories.societe %}
+<article>
+    <a href="{{ article.url | relative_url }}">
+        {% if article.image %}
+        <img src="{{ article.image | relative_url }}" alt="" class="petite">
+        {% endif %}
+        <h3>{{ article.title }}</h3>
+    </a>
+    <p>{{ article.chapo }}</p>
+</article>
+{% endfor %}

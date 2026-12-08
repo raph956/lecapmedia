@@ -271,3 +271,30 @@ aside {
         order: -1;
     }
 }
+
+/* Les petits titres des bandes (Marchés, Présidentielle...) */
+aside h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b22222;
+    margin: 0 0 8px;
+}
+
+/* Le compte à rebours */
+.bloc-compte {
+    text-align: center;
+}
+
+.nombre-jours {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 0;
+}
+
+.legende {
+    font-size: 0.75rem;
+    color: #777777;
+    margin: 0;
+}

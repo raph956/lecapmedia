@@ -47,7 +47,30 @@
         </main>
 
         <aside class="cote-droit">
-            <h2>Droite</h2>
+            <div class="bloc-compte">
+                <h2>Présidentielle 2027</h2>
+                <p id="compte-rebours" class="nombre-jours"></p>
+                <p class="legende">avant le 1er tour, le 18 avril</p>
+            </div>
+            <script>
+                // Date d'aujourd'hui et date du 1er tour
+                let aujourdhui = new Date();
+                let election = new Date("2027-04-18");
+
+                // Écart en millisecondes, converti en jours
+                let ecart = election - aujourdhui;
+                let jours = Math.ceil(ecart / (1000 * 60 * 60 * 24));
+
+                // On écrit le résultat dans la case prévue
+                let caseCompte = document.getElementById("compte-rebours");
+                if (jours > 0) {
+                    caseCompte.textContent = "J-" + jours;
+                } else if (jours === 0) {
+                    caseCompte.textContent = "C'est aujourd'hui !";
+                } else {
+                    caseCompte.textContent = "Élection passée";
+                }
+            </script>
         </aside>
     </div>
 

@@ -11,7 +11,7 @@ body {
     color: #222222;
     font-family: 'Lora', Georgia, serif;
     line-height: 1.6;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -248,20 +248,26 @@ body {
     content: "Langue";
 }
 
+/* 3 colonnes : bande gauche, articles, bande droite */
 .colonnes {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
+    grid-template-columns: 1fr 3fr 1fr;
+    gap: 25px;
 }
 
+/* Les deux bandes sur les côtés */
 aside {
     background-color: #ffffff;
     padding: 15px;
     align-self: start;
 }
-/* Sur petit écran : une seule colonne */
-@media (max-width: 800px) {
+
+/* Sur petit écran : tout l'un sous l'autre, les articles en premier */
+@media (max-width: 900px) {
     .colonnes {
         grid-template-columns: 1fr;
+    }
+    main {
+        order: -1;
     }
 }

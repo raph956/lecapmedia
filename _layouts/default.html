@@ -33,6 +33,18 @@
             </script>
             <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
         </nav>
+        <div class="recherche">
+            <input type="text" id="search-input" placeholder="Rechercher un article...">
+            <ul id="results-container"></ul>
+        </div>
+        <script src="https://cdn.jsdelivr.net/gh/sylhare/Simple-Jekyll-Search@master/dest/simple-jekyll-search.min.js"></script>
+        <script>
+            var sjs = SimpleJekyllSearch({
+                searchInput: document.getElementById('search-input'),
+                resultsContainer: document.getElementById('results-container'),
+                json: '{{ "/search.json" | relative_url }}',
+            })
+        </script>
     </header>
     <div class="colonnes">
         <aside class="cote-gauche">

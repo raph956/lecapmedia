@@ -231,3 +231,7 @@ body {
     top: 10px;
     left: 10px;
 }
+#traduction .goog-te-gadget-simple {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+}

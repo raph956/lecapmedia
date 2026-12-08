@@ -17,3 +17,41 @@ title: Accueil
     </article>
 </section>
 {% endif %}
+<section class="dernieres">
+    <h2>Dernières actus</h2>
+    <div class="grille">
+        {% for article in site.posts limit:7 %}
+        {% unless article.une %}
+        <article class="carte">
+            <a href="{{ article.url | relative_url }}">
+                {% if article.image %}
+                <img src="{{ article.image | relative_url }}" alt="">
+                {% endif %}
+                <p class="rubrique">{{ article.categories | first }}</p>
+                <h3>{{ article.title }}</h3>
+            </a>
+            <p>{{ article.chapo }}</p>
+        </article>
+        {% endunless %}
+        {% endfor %}
+    </div>
+</section>
+<section class="dernieres">
+    <h2>Dernières actus</h2>
+    <div class="grille">
+        {% for article in site.posts limit:6 %}
+        {% unless article.une %}
+        <article class="carte">
+            <a href="{{ article.url | relative_url }}">
+                {% if article.image %}
+                <img src="{{ article.image | relative_url }}" alt="">
+                {% endif %}
+                <p class="rubrique">{{ article.categories | first }}</p>
+                <h3>{{ article.title }}</h3>
+            </a>
+            <p>{{ article.chapo }}</p>
+        </article>
+        {% endunless %}
+        {% endfor %}
+    </div>
+</section>

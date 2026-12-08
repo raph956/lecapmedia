@@ -63,3 +63,151 @@ header h1 a {
 .rubriques a:hover {
     color: #b22222;
 }
+/* Liens des articles : pas de bleu souligné */
+article a {
+    color: inherit;
+    text-decoration: none;
+}
+
+article a:hover h3 {
+    color: #b22222;
+}
+
+/* L'article à la une */
+.a-la-une article {
+    border-bottom: 1px solid #222222;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.a-la-une h3 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.a-la-une img {
+    width: 100%;
+}
+
+/* Les titres de section : « À la une », « Dernières actus » */
+section > h2 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #b22222;
+    border-top: 3px solid #222222;
+    padding-top: 8px;
+}
+
+/* La grille de cartes : 3 colonnes sur ordi, 1 sur téléphone */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.carte {
+    background-color: #ffffff;
+    padding: 15px;
+    border: 1px solid #e0d9c8;
+}
+
+.carte img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.carte h3 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 5px 0 10px;
+}
+
+.carte p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Le petit nom de rubrique au-dessus du titre */
+.rubrique {
+    text-transform: uppercase;
+    font-size: 0.75rem !important;
+    letter-spacing: 1px;
+    color: #b22222;
+}
+/* Liens des articles : pas de bleu souligné */
+article a {
+    color: inherit;
+    text-decoration: none;
+}
+
+article a:hover h3 {
+    color: #b22222;
+}
+
+/* L'article à la une */
+.a-la-une article {
+    border-bottom: 1px solid #222222;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.a-la-une h3 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.a-la-une img {
+    width: 100%;
+}
+
+/* Les titres de section : « À la une », « Dernières actus » */
+section > h2 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #b22222;
+    border-top: 3px solid #222222;
+    padding-top: 8px;
+}
+
+/* La grille de cartes : 3 colonnes sur ordi */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.carte {
+    background-color: #ffffff;
+    padding: 15px;
+    border: 1px solid #e0d9c8;
+}
+
+.carte img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.carte h3 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 5px 0 10px;
+}
+
+.carte p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Le petit nom de rubrique au-dessus du titre */
+.rubrique {
+    text-transform: uppercase;
+    font-size: 0.75rem !important;
+    letter-spacing: 1px;
+    color: #b22222;
+}

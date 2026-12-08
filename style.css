@@ -212,7 +212,8 @@ section > h2 {
     color: #b22222;
 }
 /* Cacher la barre blanche Google en haut de la page */
-iframe.skiptranslate {
+/* Seulement la barre du haut, pas le menu des langues */
+iframe.skiptranslate:not(.VIpgJd-ZVi9od-xl07Ob-OEVmcd) {
     display: none !important;
 }
 

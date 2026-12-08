@@ -11,7 +11,7 @@ body {
     color: #222222;
     font-family: 'Lora', Georgia, serif;
     line-height: 1.6;
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -238,12 +238,30 @@ body {
     text-transform: none;
 }
 
-/* Cacher le texte "Sélectionner une langue" de Google */
+
 #traduction .goog-te-gadget-simple a span:first-child {
     display: none;
 }
 
-/* Écrire "Langue" à la place */
+
 #traduction .goog-te-gadget-simple a::before {
     content: "Langue";
+}
+
+.colonnes {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+aside {
+    background-color: #ffffff;
+    padding: 15px;
+    align-self: start;
+}
+/* Sur petit écran : une seule colonne */
+@media (max-width: 800px) {
+    .colonnes {
+        grid-template-columns: 1fr;
+    }
 }

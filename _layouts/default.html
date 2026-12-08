@@ -8,14 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-            <script src="https://cdn.jsdelivr.net/gh/sylhare/Simple-Jekyll-Search@master/dest/simple-jekyll-search.min.js"></script>
-        <script>
-            var sjs = SimpleJekyllSearch({
-                searchInput: document.getElementById('search-input'),
-                resultsContainer: document.getElementById('results-container'),
-                json: '{{ "/search.json" | relative_url }}',
-            })
-        </script>
 </head>
 <body>
     <header>
@@ -23,7 +15,7 @@
         <nav class="rubriques">
             <a href="{{ '/politique.html' | relative_url }}">Politique</a>
             <a href="{{ '/sport.html' | relative_url }}">Sport</a>
-            <a href="{{ '/cinema.html' | relative_url }}">Cinéma</a>
+            <a href="{{ '/culture.html' | relative_url }}">Culture</a>
             <a href="{{ '/actuinternational.html' | relative_url }}">Actu internationale</a>
             <a href="{{ '/economie.html' | relative_url }}">Économie</a>
             <a href="{{ '/societe.html' | relative_url }}">Société</a>
@@ -41,13 +33,27 @@
             </script>
             <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
         </nav>
+
+        <!-- Barre de recherche : la case et la liste d'abord, les scripts après -->
+        <div class="recherche">
+            <input type="text" id="search-input" placeholder="Rechercher un article...">
+            <ul id="results-container"></ul>
+        </div>
+        <script src="https://cdn.jsdelivr.net/gh/sylhare/Simple-Jekyll-Search@master/dest/simple-jekyll-search.min.js"></script>
+        <script>
+            var sjs = SimpleJekyllSearch({
+                searchInput: document.getElementById('search-input'),
+                resultsContainer: document.getElementById('results-container'),
+                json: '{{ "/search.json" | relative_url }}',
+            })
+        </script>
     </header>
+
     <div class="colonnes">
         <aside class="cote-gauche">
-            <h2>marchés</h2>
+            <h2>Marchés</h2>
             <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-market-overview.js"></script>
-
-<tv-market-overview symbol-sectors='[{"sectionName":"Indices","symbols":["TVC:GOLD","IG:CAC","SP:SPX"]},{"sectionName":"Stocks","symbols":["NASDAQ:AAPL","NASDAQ:NVDA","NASDAQ:TSLA","EURONEXT:DSY"]},{"sectionName":"Crypto","symbols":["BITSTAMP:BTCUSD","BITSTAMP:ETHUSD","CRYPTO:XRPUSD"]}]'></tv-market-overview>
+            <tv-market-overview symbol-sectors='[{"sectionName":"Indices","symbols":["TVC:GOLD","IG:CAC","SP:SPX"]},{"sectionName":"Stocks","symbols":["NASDAQ:AAPL","NASDAQ:NVDA","NASDAQ:TSLA","EURONEXT:DSY"]},{"sectionName":"Crypto","symbols":["BITSTAMP:BTCUSD","BITSTAMP:ETHUSD","CRYPTO:XRPUSD"]}]'></tv-market-overview>
         </aside>
 
         <main>
@@ -55,19 +61,34 @@
         </main>
 
         <aside class="cote-droit">
-            <h2>presidentielle 2027</h2>
-            <p id="compte a rebours"></p>
+            <div class="bloc-compte">
+                <h2>Présidentielle 2027</h2>
+                <p id="compte-rebours" class="nombre-jours"></p>
+                <p class="legende">avant le 1er tour, le 18 avril</p>
+            </div>
             <script>
-                let aujourhui = new Date();
+                // 1. Les deux dates
+                let aujourdhui = new Date();
                 let election = new Date("2027-04-18");
-                let ecart = election - aujourhui;
+
+                // 2. L'écart en millisecondes
+                let ecart = election - aujourdhui;
+
+                // 3. Conversion en jours (millisecondes dans un jour = 1000 * 60 * 60 * 24)
+                let jours = Math.ceil(ecart / (1000 * 60 * 60 * 24));
+
+                // 4. On écrit le résultat dans la case "compte-rebours"
+                let caseCompte = document.getElementById("compte-rebours");
+                if (jours > 0) {
+                    caseCompte.textContent = "J-" + jours;
+                } else if (jours === 0) {
+                    caseCompte.textContent = "C'est aujourd'hui !";
+                } else {
+                    caseCompte.textContent = "Élection passée";
+                }
             </script>
         </aside>
     </div>
-            <div class="recherche">
-            <input type="text" id="search-input" placeholder="Rechercher un article...">
-            <ul id="results-container"></ul>
-            </div>
 
     <footer>
         <p>© 2026 {{ site.title }}</p>

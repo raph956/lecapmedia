@@ -21,6 +21,17 @@
             <a href="{{ '/societe.html' | relative_url }}">Société</a>
             <a href="{{ '/source.html' | relative_url }}">Sources</a>
             <a href="{{ '/contact.html' | relative_url }}">Contact</a>
+            <div id="traduction"></div>
+            <script>
+                function googleTranslateElementInit() {
+                    new google.translate.TranslateElement({
+                        pageLanguage: 'fr',
+                        includedLanguages: 'es,en,zh-CN,co,ja,it,ar,de,ru,pt,zh-TW,tr,ckb,ln,ku,br',
+                        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+                    }, 'traduction');
+                }
+            </script>
+            <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
         </nav>
     </header>
 

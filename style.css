@@ -211,3 +211,23 @@ section > h2 {
     letter-spacing: 1px;
     color: #b22222;
 }
+/* Cacher la barre blanche Google en haut de la page */
+iframe.skiptranslate {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+/* Cacher le petit logo G dans le menu */
+.goog-te-gadget-icon {
+    display: none !important;
+}
+
+/* Placer le menu de langue en haut à gauche */
+#traduction {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}

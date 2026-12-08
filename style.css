@@ -232,6 +232,16 @@ body {
     left: 10px;
 }
 #traduction .goog-te-gadget-simple {
-    font-size: 0.7rem;
-    padding: 2px 4px;
+    font-size: 0.85rem !important;
+    padding: 4px 8px !important;
+}
+
+/* Cacher le texte "Sélectionner une langue" de Google */
+#traduction .goog-te-gadget-simple a span:first-child {
+    display: none;
+}
+
+/* Écrire "Langue" à la place */
+#traduction .goog-te-gadget-simple a::before {
+    content: "Langue";
 }
